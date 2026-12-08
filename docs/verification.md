@@ -19,7 +19,7 @@ Included unchanged from the local source, apart from Git line-ending normalizati
 
 The original import added documentation and Git ignore/line-ending rules and verified 67 source/support files. A follow-up imports the complete `01_Products` and `03_GUI` snapshots: 53 product files and 31 GUI files, totaling 6,871,776 bytes. This includes specification/serial-number workbooks, recipes, configuration scripts, MPU binaries, four firmware images, existing results, the two existing product Python cache files, and the complete compiled GUI distribution.
 
-Both added folder trees use `-text` Git attributes so their bytes, including firmware checksums and GUI assets, are preserved exactly. New result/cache files remain ignored by default; the supplied snapshot files are explicitly tracked.
+Both added folder trees use `-text` Git attributes so their bytes, including firmware checksums and GUI assets, are preserved exactly. Product result files are eligible for normal Git staging; new cache files remain ignored by default. The supplied snapshot files are explicitly tracked.
 
 Excluded and left in the original folder:
 
@@ -27,6 +27,12 @@ Excluded and left in the original folder:
 - `build`, `dist`, `Output`, `02_EOL_files.zip`, editor/cache/history files, and agent tooling.
 - Residual root-level Python module directories from the older checkout; the supplied build/launch paths use `02_EOL_files`.
 - Vendor INA datasheet PDFs under `04_MoboDrive`.
+
+## Directory structure correction
+
+The file-only import missed four empty directories. Git records files, so they now contain empty `.gitkeep` placeholders: both local `03_AssemblyDocumentation` folders and the left/right C-12 `04_EOL_Results` folders. The actual result-folder name in this version is `04_EOL_Results`, not `04_Results`. All six existing result files were already committed.
+
+The correction checks all 27 local product subdirectories and all 53 supplied product files against the repository. The product tree now contains those 53 files plus four placeholders. No existing product file is removed or changed. Product result paths are explicitly allowed through the general generated-report ignore rule.
 
 ## Checks performed
 
