@@ -40,11 +40,13 @@ The retained `.spec` files contain absolute paths from the original workstation.
 
 [MoboDrive.iss](../MoboDrive.iss) is an Inno Setup definition with version `1.5`. It references absolute source paths for product files, `03_GUI`, Arduino assets, vendor installers, icons, and executables from `dist`. The optional calibration executable is commented out in this installer. `SetupIconFile` is also an absolute workstation path.
 
-The original `03_GUI` directory contains a compiled executable and .NET assemblies, not GUI source. These binaries and bundled runtimes are outside this source import. The installer cannot be reproduced from Git alone: obtain the GUI distribution, approved product files, and vendor prerequisites, then review the `.iss` paths. No installer, external prerequisite installer, or GUI executable was run here.
+The tracked [03_GUI distribution](../03_GUI/) contains a compiled executable and .NET assemblies; GUI source was not present in the supplied folder. Its [runtime configuration](../03_GUI/FOL_Controller.runtimeconfig.json) requests .NET and Windows Desktop frameworks 9.0.0. Keep the executable, application DLL, JSON files, and dependency folders together.
+
+The product snapshot is also included. The installer still cannot be reproduced from Git alone: obtain the remaining vendor prerequisites and generated `dist` executables, then review the `.iss` paths. No installer, external prerequisite installer, or GUI executable was run here.
 
 ## Tests
 
-[test_configloader_flow.py](../02_EOL_files/tests/test_configloader_flow.py) has six unit tests for script selection, 48 V relay mapping/readback, failure cleanup, and a frozen CLI error prompt. With approved product data alongside the source, run this specific file from the repository root:
+[test_configloader_flow.py](../02_EOL_files/tests/test_configloader_flow.py) has six unit tests for script selection, 48 V relay mapping/readback, failure cleanup, and a frozen CLI error prompt. With the included product data alongside the source, run this specific file from the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe 02_EOL_files/tests/test_configloader_flow.py
@@ -54,8 +56,10 @@ Two tests depend on product data, including the hard-coded `DDRL50022554SB48-C-6
 
 During this import, all six tests passed using a synthetic product directory with two inert configuration filenames and fake hardware. They do not validate production scripts or physical switching. [check_plots.py](../02_EOL_files/tests/check_plots.py) is a manual workbook/report utility and uses station-specific paths.
 
+After adding `01_Products`, the same six tests also passed against the included product folders and configuration filenames with fake hardware. This checks file discovery and the tested control flow, not actual script upload, the GUI, or motor operation.
+
 ## Remaining source issues
 
 The import preserves application source rather than repairing behavior. Review the [configuration differences](configuration.md#relay-and-termination-details) before relying on comment-level relay descriptions. Main precheck returns do not prevent later testing; error exits can bypass normal teardown. Elmo's `enabled(status)` ignores the argument and sends the same enable sequence even for `False`. Report generation still assumes traction brake sheets, and measurement/energy scaling is not validated here.
 
-Keep product data, compiled distributions, vendor packages, and local editor state out of unrelated commits. Review both source changes and the import boundary in [verification](verification.md).
+The supplied product data and compiled GUI distribution are intentionally tracked. Keep future product/GUI updates focused; new measurement reports and Python caches remain ignored unless explicitly added, while already tracked snapshot files stay tracked. Vendor packages and local editor state remain external. Review both source changes and the import boundary in [verification](verification.md).

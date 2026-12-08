@@ -32,6 +32,8 @@ The main and ConfigLoader entry points set default environment values when none 
 
 ## Workbooks and recipes
 
+The included `01_Products` snapshot contains four product families: left/right C-6 and C-12 variants. It includes specification/serial-number workbooks, traction recipes, controller configuration helpers, compiled MPU files, firmware images, and existing results. Treat the current files as the supplied station snapshot; inclusion is not a new approval for a particular unit.
+
 Under the selected product folder, [ConfigReader](../02_EOL_files/io_helpers/requirements_doc.py) expects:
 
 ```text

@@ -2,7 +2,7 @@
 
 [Back to README](../README.md)
 
-Complete [setup](setup.md) and obtain approved product files before any hardware operation. The commands below describe source entry points; the full workflows were not exercised on a station during this import.
+Complete [setup](setup.md) and review the included product files for the intended unit before any hardware operation. The commands below describe source entry points; the full workflows were not exercised on a station during this import.
 
 ## End-of-Line testing
 
@@ -55,7 +55,7 @@ The optional variant is `02_EOL_files/calibration/traction_calibration_option.py
 
 ## Firmware updates
 
-Read the retained [manual mcTools procedure](../02_EOL_files/firmware_update/FIRMWARE_UPDATE_INSTRUCTIONS.md) before programming. Its release table and approved-checksum statement are preserved from the local folder; they were not revalidated against a firmware image during this import.
+Read the retained [manual mcTools procedure](../02_EOL_files/firmware_update/FIRMWARE_UPDATE_INSTRUCTIONS.md) before programming. Its release table and approval statement are preserved from the local folder. The four included `.sx` copies have identical SHA-256 values matching the checksum printed in that procedure. This checks file identity, not controller compatibility or fresh release approval.
 
 For the Python updater, this command only displays options:
 
@@ -63,4 +63,4 @@ For the Python updater, this command only displays options:
 .\.venv\Scripts\python.exe 02_EOL_files/firmware_update/firmware_update.py --help
 ```
 
-With explicit arguments, flashing requires `--execute`. However, **running the updater with no arguments selects hidden `--auto` mode, which sets execution on, searches firmware, probes SLCAN, and may program a controller**. Do not launch it without arguments as a check. `--bitrate` uses bit/s (default 250000), unlike the EOL workbook's kbit/s value. The serial default is 1000000 baud. Firmware images are external; no update was performed here.
+With explicit arguments, flashing requires `--execute`. However, **running the updater with no arguments selects hidden `--auto` mode, which sets execution on, searches firmware, probes SLCAN, and may program a controller**. Do not launch it without arguments as a check. `--bitrate` uses bit/s (default 250000), unlike the EOL workbook's kbit/s value. The serial default is 1000000 baud. The product tree includes firmware images; review the exact product/version before use. No firmware update was performed here.
