@@ -43,7 +43,8 @@ ProductSpecifications_V2.xlsx
   TractionRecepie_fast.xlsx       # optional fast variant
   SteeringMotorRecepie.xlsx
   SteeringAppRecepie.xlsx
-04_EOL_Results/                  # created for outputs
+03_AssemblyDocumentation/        # retained with .gitkeep when present and empty
+04_EOL_Results/                  # retained when empty; receives test outputs
 ```
 
 The unusual `Recepie` spellings are required by the source. Only `ProductSpecifications_V2.xlsx` is loaded: an older filename is defined but is not a fallback. The specification reader extracts adjacent header pairs and first/second-column data pairs from each sheet; later duplicate parameter assignments overwrite earlier ones.

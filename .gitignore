@@ -30,3 +30,7 @@ firmware_update_*.log
 
 # Keep the supplied compiled GUI distribution in Git
 !/03_GUI/**
+
+# Product result folders are part of the versioned product tree
+!/01_Products/**/04_EOL_Results/
+!/01_Products/**/04_EOL_Results/**

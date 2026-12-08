@@ -51,7 +51,7 @@ The entry point initializes hardware at module load time. Do not import it as a 
 | [02_EOL_files/tests/](02_EOL_files/tests/) | ConfigLoader unit tests and manual hardware/report scripts |
 | [04_MoboDrive/](04_MoboDrive/) | Arduino case firmware and an INA test sketch |
 
-The complete supplied `01_Products` and `03_GUI` folders are included, including existing result files and the two product-side Python cache files. Their contents are preserved byte-for-byte. Generated installers, bundled Python, and vendor SDKs remain external. See [verification](docs/verification.md#import-scope) for the exact boundary.
+The complete supplied `01_Products` and `03_GUI` folders are included, including existing result files and the two product-side Python cache files. Their contents are preserved byte-for-byte. Empty local product directories, including assembly documentation and results folders, are retained with `.gitkeep` files. Generated installers, bundled Python, and vendor SDKs remain external. See [verification](docs/verification.md#import-scope) for the exact boundary.
 
 ## License
 
