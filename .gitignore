@@ -1,0 +1,31 @@
+# Local environments, editor state, and generated Python files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.history/
+.vscode/
+.agents/
+
+# Station data, compiled GUI, generated releases, and bundled prerequisites
+/01_Products/
+/03_GUI/
+/build/
+/dist/
+/Output/
+/portable_python/
+/02_EOL_files.zip
+/02_EOL_files/resources/IC-Haus/
+*.dll
+*.lib
+*.so*
+*.exe
+*.pdb
+*.log
+
+# Test measurements and generated reports
+**/04_EOL_Results/
+**/05_HTML_Reports/
+firmware_update_*.log
