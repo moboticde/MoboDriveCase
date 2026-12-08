@@ -11,7 +11,7 @@ Prepare:
 - A Python environment compatible with [requirements.txt](../02_EOL_files/requirements.txt).
 - The Arduino case with matching firmware, CAN wiring, controller, supply, and fixture.
 - A PCAN adapter with its backend, or a supported CANable device using candleLight/GS-USB or SLCAN firmware. The installed USB driver must match the selected backend.
-- The approved external `01_Products` tree, including specification, recipe, and configuration files.
+- Review the included `01_Products` tree, including specification, recipe, and configuration files, against the intended unit and station.
 - For calibration, the IC-Haus MB5U setup and the vendor's 64-bit MHM library at the path described below.
 
 The case measurement interface is [DriverArduino and MeasureFromINA](../02_EOL_files/drivers/driver_arduino.py). The EOL entry point uses this interface rather than a Rigol/VISA multimeter or barcode-scanner workflow.
@@ -28,15 +28,15 @@ python -m venv .venv
 
 The dependency file mixes pinned versions with ranges for NumPy, `gs_usb`, and `libusb-package`. A clean installation was not performed for this import. `pip check` checks installed-package consistency, not hardware readiness. PyInstaller is an additional build dependency, described in [development](development.md#build-executables).
 
-## Place external station files
+## Product files and external station components
 
-Put the approved `01_Products` tree beside `02_EOL_files`, or set `PROJECT_ROOT` to a directory containing it. In PowerShell, for example:
+The supplied [01_Products tree](../01_Products/) is included beside `02_EOL_files`, so the default source launch finds it without relocation. If using a different product-data directory, set `PROJECT_ROOT` to a directory containing `01_Products`. In PowerShell, for example:
 
 ```powershell
 $env:PROJECT_ROOT = 'C:\MoboDriveStation'
 ```
 
-That example expects `C:\MoboDriveStation\01_Products`. The directory and product files are not created by this command. See [configuration](configuration.md#directory-resolution) for environment-variable precedence.
+That example expects `C:\MoboDriveStation\01_Products`; populate it separately if overriding the included tree. The command itself does not copy files. See [configuration](configuration.md#directory-resolution) for environment-variable precedence.
 
 Calibration checks for this exact external DLL:
 
@@ -47,6 +47,10 @@ Calibration checks for this exact external DLL:
 Obtain it and any dependent components through the station's vendor package. The imported [MHM configuration](../02_EOL_files/resources/MHM_config-BISS_V1.cfg) is retained. The source also searches the resources directory for DLL dependencies. The vendor package and top-level DLL copy from the original folder are excluded from Git.
 
 The supplied [prerequisite installer script](../install_prereqs.bat) references packages below `portable_python/drivers` and requests administrator privileges. Those installers are not included. It treats missing packages as skipped successfully, so its completion message alone does not establish that prerequisites were installed. This script was inspected, not run.
+
+## Included GUI
+
+The complete supplied `03_GUI` distribution is tracked, including `EOL_GUI.exe`, its application DLL, runtime configuration, and dependency/native-library folders. Its runtime configuration requests `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App` 9.0.0; the installed frameworks and station integration still need checking. The included dependency folders are not a full .NET framework installation. The GUI was not launched during this update.
 
 ## Troubleshooting
 

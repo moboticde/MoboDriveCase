@@ -17,12 +17,12 @@ Included unchanged from the local source, apart from Git line-ending normalizati
 - Both Arduino `.ino` sketches under `04_MoboDrive`.
 - Root PowerShell build scripts, PyInstaller specifications, Inno Setup definition, and prerequisite batch script.
 
-New files provide repository documentation and Git ignore/line-ending rules. The 67 imported source/support files are checked against the captured local snapshot.
+The original import added documentation and Git ignore/line-ending rules and verified 67 source/support files. A follow-up imports the complete `01_Products` and `03_GUI` snapshots: 53 product files and 31 GUI files, totaling 6,871,776 bytes. This includes specification/serial-number workbooks, recipes, configuration scripts, MPU binaries, four firmware images, existing results, the two existing product Python cache files, and the complete compiled GUI distribution.
+
+Both added folder trees use `-text` Git attributes so their bytes, including firmware checksums and GUI assets, are preserved exactly. New result/cache files remain ignored by default; the supplied snapshot files are explicitly tracked.
 
 Excluded and left in the original folder:
 
-- `01_Products`: product workbooks, unit data/results, controller configuration scripts, and firmware images. These are required external station inputs, not sample data supplied by this import.
-- `03_GUI`: compiled GUI and .NET distribution; no GUI source was present there.
 - `portable_python`, the IC-Haus SDK directory and DLL copy, and other bundled third-party installers/libraries.
 - `build`, `dist`, `Output`, `02_EOL_files.zip`, editor/cache/history files, and agent tooling.
 - Residual root-level Python module directories from the older checkout; the supplied build/launch paths use `02_EOL_files`.
@@ -30,11 +30,12 @@ Excluded and left in the original folder:
 
 ## Checks performed
 
-- All 73 repository-relative Markdown paths, image links, and heading targets passed checks across seven Markdown files, including the retained firmware procedure.
-- All 38 Python files and four PyInstaller specification files parsed without execution. All four PowerShell build scripts parsed without running them.
+- The initial source import checked 73 repository-relative Markdown/image links across seven Markdown files. The follow-up passes all 78 updated links, including the folder and runtime-configuration links.
+- The initial source import parsed 38 Python files and four PyInstaller specifications; all four PowerShell build scripts parsed without execution. The follow-up also parses the 16 included product Python scripts, for 54 Python files in total.
 - The six supplied ConfigLoader unit tests passed with synthetic product filenames and fake hardware. A separate data root required the source flash-config folder on `PYTHONPATH`; the initial attempt without it failed to import `config_processing`.
+- All six ConfigLoader tests also passed against the included product folders and configuration filenames. Hardware operations remained faked; no product configuration script was uploaded.
 - The firmware updater's `--help` command completed. No automatic mode, flashing, port probing, or device operation was run.
-- The import manifest and Git diff were reviewed to verify the selected source files and retained license, and to exclude generated distributions and external data.
+- The initial manifest verified source/support files and the retained license. The follow-up checks all 84 added files against the local folder snapshot and verifies their committed blob hashes. No file exceeds 1 MB, so no Git LFS configuration is needed.
 
 Test results use the available review environment. They do not establish that a clean installation of the recorded dependency versions succeeds. No full station application, Arduino compilation/upload, calibration, configuration upload, report rendering against production data, PyInstaller build, Inno Setup build, or vendor prerequisite installation was performed.
 
@@ -42,6 +43,6 @@ Test results use the available review environment. They do not establish that a 
 
 The guides trace operation to [main](../02_EOL_files/main/mobotic_EOL.py), [CAN fallbacks](../02_EOL_files/drivers/driver_can.py), [Arduino framing](../02_EOL_files/drivers/driver_arduino.py), [workbooks/reports](../02_EOL_files/io_helpers/requirements_doc.py), [relay/test logic](../02_EOL_files/managers/test_manager.py), and [ConfigLoader](../02_EOL_files/flash_config/FlashConfig.py).
 
-The original firmware procedure's approved-version/checksum statements and the updater header's historical regression-test claim are retained source information, not checks repeated here. No referenced firmware image was verified during this import.
+The original firmware procedure's release-approval statement and the updater header's historical regression-test claim remain source information, not checks repeated here. In the follow-up, all four included firmware copies have SHA-256 `eabc194ac22954fa86df5658c956f0b5b386574c2ec961a2b50098a3b8b29b9d`, matching the retained procedure. This establishes file identity only; no firmware was flashed or approved anew.
 
-Runtime blockers are the external product data, compiled GUI, vendor DLL/backends, and packaging assets described above. Validate adapter choice, firmware/protocol, relay mapping, emergency stop, controller combinations, measurement units/scaling, safe ranges, shutdown/error handling, and complete reports on the real station before declaring this version accepted.
+Remaining runtime/build blockers are vendor DLL/backends, installed .NET frameworks for the GUI, external prerequisite installers, generated executables, and station-specific packaging paths. Product data and the compiled GUI are now included, but their operation has not been validated on hardware. Validate adapter choice, firmware/protocol, relay mapping, emergency stop, controller combinations, measurement units/scaling, safe ranges, shutdown/error handling, and complete reports on the real station before declaring this version accepted.

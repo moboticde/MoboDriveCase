@@ -7,7 +7,7 @@ This import captures the current source from the local `eol-mobotic-case` folder
 ## Start here
 
 - [Prepare a workstation](docs/setup.md)
-- [Configure devices and external product files](docs/configuration.md)
+- [Configure devices and product files](docs/configuration.md)
 - [Run tests, load configurations, and find results](docs/operation.md)
 - [Build executables and understand the code](docs/development.md)
 - [Review import scope, checks, and remaining gaps](docs/verification.md)
@@ -24,7 +24,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r 02_EOL_files/requirements.txt
 ```
 
-Supply the external `01_Products` tree and device backends as described in [setup](docs/setup.md), then start the EOL application:
+The supplied `01_Products` tree is included. Review its product settings and prepare the device backends as described in [setup](docs/setup.md), then start the EOL application:
 
 ```powershell
 .\.venv\Scripts\python.exe 02_EOL_files/main/mobotic_EOL.py
@@ -36,6 +36,8 @@ The entry point initializes hardware at module load time. Do not import it as a 
 
 | Location | Purpose |
 | --- | --- |
+| [01_Products/](01_Products/) | Product specifications, recipes, controller configurations, firmware, serial-number workbooks, and existing results |
+| [03_GUI/](03_GUI/) | Supplied compiled GUI and its .NET dependency/native-library files |
 | [02_EOL_files/main/](02_EOL_files/main/) | Interactive EOL application |
 | [02_EOL_files/drivers/](02_EOL_files/drivers/) | Arduino binary protocol, CAN adapters, controller access |
 | [02_EOL_files/managers/](02_EOL_files/managers/) | Controller selection and test orchestration |
@@ -49,8 +51,8 @@ The entry point initializes hardware at module load time. Do not import it as a 
 | [02_EOL_files/tests/](02_EOL_files/tests/) | ConfigLoader unit tests and manual hardware/report scripts |
 | [04_MoboDrive/](04_MoboDrive/) | Arduino case firmware and an INA test sketch |
 
-Product workbooks/configurations, firmware release images, generated installers, the compiled GUI distribution, bundled Python, and vendor SDKs are external to this source import. See [verification](docs/verification.md#import-scope) for the exact boundary.
+The complete supplied `01_Products` and `03_GUI` folders are included, including existing result files and the two product-side Python cache files. Their contents are preserved byte-for-byte. Generated installers, bundled Python, and vendor SDKs remain external. See [verification](docs/verification.md#import-scope) for the exact boundary.
 
 ## License
 
-The repository's existing [MIT license](LICENSE), including its copyright notice, is preserved. Third-party components supplied separately retain their own licenses; this import does not include or relicense the vendor SDKs and installers.
+The repository's existing [MIT license](LICENSE), including its copyright notice, is preserved. Third-party components, including the GUI dependencies, retain their own licenses. Vendor SDKs and installers remain external; the repository license does not relicense those components.

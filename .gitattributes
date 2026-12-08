@@ -2,3 +2,7 @@
 *.png -text
 *.ico -text
 *.pdf -text
+
+# Preserve supplied product and GUI assets byte-for-byte, including firmware checksums
+01_Products/** -text
+03_GUI/** -text

@@ -9,9 +9,7 @@ __pycache__/
 .vscode/
 .agents/
 
-# Station data, compiled GUI, generated releases, and bundled prerequisites
-/01_Products/
-/03_GUI/
+# Generated releases and externally supplied prerequisites
 /build/
 /dist/
 /Output/
@@ -29,3 +27,6 @@ __pycache__/
 **/04_EOL_Results/
 **/05_HTML_Reports/
 firmware_update_*.log
+
+# Keep the supplied compiled GUI distribution in Git
+!/03_GUI/**
